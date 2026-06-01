@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <!-- <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self' data: gap: https://ssl.gstatic.com;
+             style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+             font-src 'self' https://fonts.gstatic.com;
+             script-src 'self' 'unsafe-inline';
+             connect-src 'self' http://10.0.2.2 http://localhost http://192.168.*;"> -->
+  <meta http-equiv="Content-Security-Policy" content="default-src * data: blob: filesystem: about: ws: wss: 'unsafe-inline' 'unsafe-eval';
+style-src * 'unsafe-inline';
+img-src * data: blob:;
+script-src * 'unsafe-inline' 'unsafe-eval';
+connect-src * http: https: ws: wss:;">
+  <title>FIKTI Room</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- ========================================================
+       PAGE: SPLASH
+       ======================================================== -->
+    <div id="page-splash" class="page active">
+      <div class="splash-logo-ring">
+        <!-- Building/campus icon -->
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="20" width="48" height="38" rx="3" fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.6)"
+            stroke-width="2" />
+          <rect x="14" y="28" width="8" height="8" rx="1" fill="rgba(255,255,255,.5)" />
+          <rect x="28" y="28" width="8" height="8" rx="1" fill="rgba(255,255,255,.5)" />
+          <rect x="42" y="28" width="8" height="8" rx="1" fill="rgba(255,255,255,.5)" />
+          <rect x="14" y="42" width="8" height="8" rx="1" fill="rgba(255,255,255,.5)" />
+          <rect x="28" y="42" width="8" height="16" rx="1" fill="rgba(255,255,255,.7)" />
+          <rect x="42" y="42" width="8" height="8" rx="1" fill="rgba(255,255,255,.5)" />
+          <path d="M20 20 L32 8 L44 20" stroke="rgba(255,255,255,.7)" stroke-width="2" fill="none" />
+        </svg>
+      </div>
+      <div class="splash-app-name">FIKTI Room</div>
+      <div class="splash-campus">FIKTI UMSU</div>
+      <div class="splash-loader">
+        <div class="splash-dot"></div>
+        <div class="splash-dot"></div>
+        <div class="splash-dot"></div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+       PAGE: ROLE SELECTION
+       ======================================================== -->
+    <div id="page-role" class="page">
+      <div class="role-header">
+        <div class="role-logo">
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
+            <rect x="8" y="20" width="48" height="38" rx="3" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.5)"
+              stroke-width="2" />
+            <rect x="14" y="28" width="8" height="8" rx="1" fill="rgba(255,255,255,.6)" />
+            <rect x="28" y="28" width="8" height="8" rx="1" fill="rgba(255,255,255,.6)" />
+            <rect x="42" y="28" width="8" height="8" rx="1" fill="rgba(255,255,255,.6)" />
+            <rect x="28" y="42" width="8" height="16" rx="1" fill="rgba(255,255,255,.8)" />
+            <path d="M20 20 L32 8 L44 20" stroke="rgba(255,255,255,.6)" stroke-width="2" fill="none" />
+          </svg>
+        </div>
+        <span class="role-app-name">FIKTI Room</span>
+        <span class="role-subtitle">Monitoring Ruangan &amp; Kehadiran Dosen</span>
+      </div>
+
+      <div class="role-section-title">Pilih peran Anda</div>
+
+      <div class="role-cards">
+        <!-- Relator Kelas -->
+        <div class="role-card relator" data-role="relator">
+          <div class="role-card-icon">
+            <svg width="28" height="28" fill="none" stroke="#f59e0b" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 00-3-3.87" />
+              <path d="M16 3.13a4 4 0 010 7.75" />
+            </svg>
+          </div>
+          <div class="role-card-text">
+            <span class="role-card-name">Relator Kelas</span>
+            <span class="role-card-desc">Dapat memperbarui status kehadiran dosen</span>
+          </div>
+          <div class="role-card-arrow">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Mahasiswa -->
+        <div class="role-card mahasiswa" data-role="mahasiswa">
+          <div class="role-card-icon">
+            <svg width="28" height="28" fill="none" stroke="#3b82f6" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+          </div>
+          <div class="role-card-text">
+            <span class="role-card-name">Mahasiswa</span>
+            <span class="role-card-desc">Hanya dapat melihat status ruangan (read-only)</span>
+          </div>
+          <div class="role-card-arrow">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+       PAGE: DASHBOARD
+       ======================================================== -->
+    <div id="page-dashboard" class="page">
+
+      <!-- Header -->
+      <div class="page-header">
+        <span class="header-title">FIKTI Room</span>
+        <div class="header-actions">
+          <span id="dash-role-badge" class="role-badge mahasiswa">Mahasiswa</span>
+          <button class="btn-icon" id="btn-theme" title="Toggle tema">
+            <!-- Moon icon default -->
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </button>
+          <button class="btn-icon" id="btn-logout" title="Ganti role">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable body -->
+      <div id="dash-scroll" style="height:calc(100% - 58px);overflow-y:auto;">
+
+        <!-- Hero + Stats -->
+        <div class="dashboard-hero">
+          <div class="dashboard-greeting">Selamat datang 👋</div>
+          <div class="dashboard-greeting"> Gita Harum Wulandari</div>
+          <div class="dashboard-title">Status Ruangan FIKTI UMSU</div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon green">🟢</div>
+              <div>
+                <div class="stat-val" id="stat-masuk">0</div>
+                <div class="stat-label">Dosen Masuk</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon yellow">🟡</div>
+              <div>
+                <div class="stat-val" id="stat-menunggu">0</div>
+                <div class="stat-label">Menunggu</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon red">🔴</div>
+              <div>
+                <div class="stat-val" id="stat-tidak">0</div>
+                <div class="stat-label">Tidak Masuk</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon grey">⚪</div>
+              <div>
+                <div class="stat-val" id="stat-kosong">0</div>
+                <div class="stat-label">Kosong</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search -->
+        <div class="search-wrap">
+          <div class="search-box">
+            <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+            <input id="search-input" type="search" placeholder="Cari nomor ruangan..." autocomplete="off">
+          </div>
+        </div>
+
+        <!-- Floor Tabs -->
+        <div class="tabs-wrap">
+          <button class="tab-btn active" id="tab-6">🏢 Lantai 6</button>
+          <button class="tab-btn" id="tab-7">🏢 Lantai 7</button>
+        </div>
+
+        <!-- Room Grid -->
+        <div class="section-label" id="grid-section-label">Lantai 6 — 4 Ruangan</div>
+        <div class="room-grid" id="room-grid"></div>
+
+        <div class="pb-safe"></div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+       PAGE: DETAIL RUANGAN
+       ======================================================== -->
+    <div id="page-detail" class="page">
+
+      <!-- Header -->
+      <div class="page-header">
+        <button class="header-back" id="detail-back">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <span class="header-title">Detail Ruangan</span>
+      </div>
+
+      <!-- Scrollable body -->
+      <div style="height:calc(100% - 58px);overflow-y:auto;">
+
+        <!-- Hero -->
+        <div class="detail-hero">
+          <div class="detail-room-num" id="detail-nomor">---</div>
+          <div class="detail-floor" id="detail-lantai">Lantai -</div>
+          <div class="detail-status-badge grey" id="detail-status-badge">⚪ Kosong</div>
+        </div>
+
+        <!-- Info card: Jadwal -->
+        <div class="detail-body">
+          <div class="info-card">
+            <div class="info-card-title">Informasi Jadwal</div>
+
+            <div class="info-row">
+              <div class="info-row-icon">👨‍🏫</div>
+              <div>
+                <div class="info-row-label">Nama Dosen</div>
+                <div class="info-row-value" id="detail-dosen">-</div>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-row-icon">🏷️</div>
+              <div>
+                <div class="info-row-label">Kode Dosen</div>
+                <div class="info-row-value" id="detail-kode">-</div>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-row-icon">📚</div>
+              <div>
+                <div class="info-row-label">Mata Kuliah</div>
+                <div class="info-row-value" id="detail-matkul">-</div>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-row-icon">🕐</div>
+              <div>
+                <div class="info-row-label">Jam Kuliah</div>
+                <div class="info-row-value" id="detail-jam">-</div>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-row-icon">📅</div>
+              <div>
+                <div class="info-row-label">Hari</div>
+                <div class="info-row-value" id="detail-hari">-</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Last updated -->
+          <div class="last-updated" id="detail-updated"></div>
+        </div>
+
+        <!-- Action Buttons (Relator only) -->
+        <div class="detail-actions hidden" id="detail-actions">
+          <button class="btn-action btn-masuk" id="btn-masuk">
+            ✅ Dosen Masuk
+          </button>
+          <button class="btn-action btn-menunggu" id="btn-menunggu">
+            ⏳ Menunggu
+          </button>
+          <button class="btn-action btn-tidak-masuk" id="btn-tidak">
+            ❌ Dosen Tidak Masuk
+          </button>
+        </div>
+
+        <div class="pb-safe"></div>
+      </div>
+    </div>
+
+  </div><!-- #app -->
+
+  <!-- ========================================================
+     Global UI: Toast + Loading Overlay
+     ======================================================== -->
+  <div id="toast-container"></div>
+
+  <div id="loading-overlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Memuat data...</div>
+  </div>
+
+  <!-- ========================================================
+     Scripts (order matters!)
+     ======================================================== -->
+  <script src="cordova.js"></script> <!-- Cordova runtime (tersedia saat di device) -->
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/detail.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    // ---- Logout / ganti role ----
+    document.getElementById('btn-logout').addEventListener('click', () => {
+      Store.remove('user_role');
+      Store.set('_nav_history', []);
+      Router.go('role');
+      Toast.info('Silakan pilih role kembali');
+    });
+
+    // ---- Update section label when tab switches ----
+    const roomCounts = { 6: 4, 7: 8 };
+    document.getElementById('tab-6').addEventListener('click', () => {
+      document.getElementById('grid-section-label').textContent = `Lantai 6 — ${roomCounts[6]} Ruangan`;
+    });
+    document.getElementById('tab-7').addEventListener('click', () => {
+      document.getElementById('grid-section-label').textContent = `Lantai 7 — ${roomCounts[7]} Ruangan`;
+    });
+  </script>
+</body>
+
+</html>
